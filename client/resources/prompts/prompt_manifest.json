@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "prompts": [
+    {
+      "id": "reading_text_optimize",
+      "title": "Reading text optimize",
+      "description": "Base text-to-speech preprocessing rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_optimize.system.md"
+    },
+    {
+      "id": "reading_text_persona",
+      "title": "Reading character persona",
+      "description": "Optional character-personality adaptation rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_persona.system.md"
+    },
+    {
+      "id": "reading_text_translate",
+      "title": "Reading translation",
+      "description": "Optional target-language translation rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_translate.system.md"
+    },
+    {
+      "id": "reading_text_output_contract",
+      "title": "Reading output contract",
+      "description": "Strict final output rules for clean reading text.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_output_contract.system.md"
+    },
+    {
+      "id": "reading_text_persona_creativity_conservative",
+      "title": "Reading character persona creativity: conservative",
+      "description": "Conservative character-personality adaptation rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_persona_creativity_conservative.system.md"
+    },
+    {
+      "id": "reading_text_persona_creativity_natural",
+      "title": "Reading character persona creativity: natural",
+      "description": "Natural character-personality adaptation rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_persona_creativity_natural.system.md"
+    },
+    {
+      "id": "reading_text_persona_creativity_expressive",
+      "title": "Reading character persona creativity: expressive",
+      "description": "Expressive character-personality adaptation rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_persona_creativity_expressive.system.md"
+    },
+    {
+      "id": "reading_text_persona_creativity_free",
+      "title": "Reading character persona creativity: free",
+      "description": "Free character-personality adaptation rules.",
+      "version": "2026-05-31",
+      "systemPrompt": ":/prompts/reading_text_persona_creativity_free.system.md"
+    }
+  ]
+}

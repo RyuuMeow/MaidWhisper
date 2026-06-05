@@ -1,0 +1,124 @@
+QWidget#LyricsWidget
+{
+    background: transparent;
+}
+
+QFrame#LyricsSurfaceFrame
+{
+    background: #2d2d2a;
+    border: 1px solid #3c3b37;
+    border-radius: 20px;
+    color: #d8d4ca;
+    font-family: "Segoe UI", "Microsoft JhengHei UI";
+}
+
+QLabel#TitleLabel
+{
+    color: #eee7dc;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+QLabel#SubtitleLabel
+{
+    color: #938e84;
+    font-size: 12px;
+}
+
+QToolButton
+{
+    background: rgba(255, 255, 255, 0%);
+    border: 1px solid rgba(255, 255, 255, 0%);;
+    border-radius: 9px;
+    color: #d8d4ca;
+    padding: 6px;
+}
+
+QToolButton:hover
+{
+    background: rgba(255, 255, 255, 0%);
+    border-color: #6a6258;
+}
+
+QToolButton:pressed
+{
+    background: rgba(255, 255, 255, 0%);
+    border-color: #cf7d4b;
+    color: #f5eee6;
+}
+
+QToolButton#ReturnToCurrentSegmentButton
+{
+    background: #34332f;
+    border-color: #57544e;
+    margin: 0 12px 12px 0;
+}
+
+QToolButton#ReturnToCurrentSegmentButton:hover
+{
+    background: #493a30;
+    border-color: #cf7d4b;
+}
+
+QSlider#LyricsFontSizeSlider::groove:horizontal
+{
+    background: #45433e;
+    border-radius: 2px;
+    height: 4px;
+}
+
+QSlider#LyricsFontSizeSlider::sub-page:horizontal
+{
+    background: #bb754d;
+    border-radius: 2px;
+}
+
+QSlider#LyricsFontSizeSlider::handle:horizontal
+{
+    background: #e2a276;
+    border: 1px solid #f0ba92;
+    border-radius: 6px;
+    height: 12px;
+    margin: -4px 0;
+    width: 12px;
+}
+
+QSizeGrip#ResizeGrip
+{
+    background: transparent;
+    image: url(:/icons/resize-grip.svg);
+}
+
+QTextBrowser#LyricsTextBrowser
+{
+    background: #242421;
+    border: 1px solid #3f3e39;
+    border-radius: 14px;
+    color: #d8d4ca;
+    padding: 18px 20px;
+}
+
+QScrollBar:vertical
+{
+    background: transparent;
+    margin: 8px 4px 8px 4px;
+    width: 8px;
+}
+
+QScrollBar::handle:vertical
+{
+    background: #57544e;
+    border-radius: 4px;
+    min-height: 28px;
+}
+
+QScrollBar::handle:vertical:hover
+{
+    background: #cf7d4b;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical
+{
+    height: 0;
+}

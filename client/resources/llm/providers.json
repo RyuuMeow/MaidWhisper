@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 3,
+  "providers": [
+    {
+      "id": "openai-compatible",
+      "label": "OpenAI-compatible",
+      "endpointUrl": "",
+      "modelsEndpointPath": "/models",
+      "auth": {
+        "required": false,
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "defaultModel": "",
+      "models": []
+    },
+    {
+      "id": "lm-studio",
+      "label": "LM Studio",
+      "endpointUrl": "http://127.0.0.1:1234/v1",
+      "modelsEndpointPath": "/models",
+      "auth": {
+        "required": false,
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "defaultModel": "local-model",
+      "models": [
+        "local-model"
+      ]
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "endpointUrl": "https://api.openai.com/v1",
+      "modelsEndpointPath": "/models",
+      "auth": {
+        "required": true,
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "minimumTextPreprocessTimeoutMs": 30000,
+      "defaultModel": "gpt-4.1-mini",
+      "models": [
+        "gpt-4.1-mini",
+        "gpt-4.1",
+        "gpt-4o-mini"
+      ]
+    },
+    {
+      "id": "google",
+      "label": "Google Gemini",
+      "endpointUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "modelsEndpointPath": "/models",
+      "auth": {
+        "required": true,
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "minimumTextPreprocessTimeoutMs": 30000,
+      "defaultModel": "gemini-2.0-flash",
+      "models": [
+        "gemini-2.0-flash",
+        "gemini-1.5-flash"
+      ]
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "endpointUrl": "https://api.anthropic.com/v1",
+      "modelsEndpointPath": "/models",
+      "auth": {
+        "required": true,
+        "header": "x-api-key",
+        "prefix": ""
+      },
+      "headers": {
+        "anthropic-version": "2023-06-01"
+      },
+      "minimumTextPreprocessTimeoutMs": 30000,
+      "defaultModel": "claude-3-5-haiku-latest",
+      "models": [
+        "claude-3-5-haiku-latest",
+        "claude-3-5-sonnet-latest"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "endpointUrl": "https://api.deepseek.com",
+      "modelsEndpointPath": "/models",
+      "auth": {
+        "required": true,
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "chatCompletionsBodyPatch": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "minimumTextPreprocessTimeoutMs": 60000,
+      "defaultModel": "deepseek-v4-flash",
+      "models": [
+        "deepseek-v4-flash",
+        "deepseek-v4-pro"
+      ]
+    }
+  ]
+}

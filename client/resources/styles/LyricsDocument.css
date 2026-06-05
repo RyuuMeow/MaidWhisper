@@ -1,0 +1,58 @@
+body
+{
+    background-color: #242421;
+    color: #d8d4ca;
+    font-family: "Segoe UI", "Microsoft JhengHei UI";
+    line-height: 145%;
+    margin: 0;
+}
+
+p.segment
+{
+    margin: 12px 0;
+    padding: 10px 12px;
+}
+
+p.segment a
+{
+    color: #d8d4ca;
+    display: block;
+    text-decoration: none;
+}
+
+p.segment:hover
+{
+    background-color: #33312d;
+}
+
+p.upcoming
+{
+    color: #8f8a81;
+}
+
+p.upcoming a
+{
+    color: #8f8a81;
+}
+
+p.past
+{
+    color: #4f4b45;
+}
+
+p.past a
+{
+    color: #4f4b45;
+}
+
+p.active
+{
+    background-color: #3a3029;
+    color: #f4ece1;
+    font-weight: 600;
+}
+
+p.active a
+{
+    color: #f4ece1;
+}

@@ -1,0 +1,127 @@
+name: Windows Installer Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-installer:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.9.0"
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Run Python contract tests
+        working-directory: server
+        run: python -m unittest discover -s tests -v
+
+      - name: Configure Client
+        run: cmake -S client -B client/cmake-build-release -A x64 -DBUILD_TESTING=ON
+
+      - name: Build Client and core tests
+        run: cmake --build client/cmake-build-release --config Release --target MaidWhisperClient MaidWhisperCoreTests
+
+      - name: Run C++ core tests
+        run: ctest --test-dir client/cmake-build-release -C Release --output-on-failure
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Verify tag version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $cmakeContent = Get-Content client/CMakeLists.txt -Raw
+          $match = [regex]::Match($cmakeContent, 'set\(MAIDWHISPER_VERSION\s+"([^"]+)"\)')
+          if (-not $match.Success) {
+              throw "MAIDWHISPER_VERSION was not found in client/CMakeLists.txt."
+          }
+
+          $expectedTag = "v$($match.Groups[1].Value)"
+          if ($env:GITHUB_REF_NAME -ne $expectedTag) {
+              throw "Release tag '$env:GITHUB_REF_NAME' must match '$expectedTag'."
+          }
+
+      - name: Stage runtime
+        shell: pwsh
+        run: |
+          $pythonRuntime = python -c "import sys; print(sys.exec_prefix)"
+          .\packaging\stage-release.ps1 `
+              -ClientExecutable .\client\cmake-build-release\Release\MaidWhisperClient.exe `
+              -QtBinDirectory "$env:QT_ROOT_DIR\bin" `
+              -PythonRuntimeDirectory $pythonRuntime
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          .\packaging\build-installer.ps1 -IsccExecutable $iscc
+
+          $installer = Get-ChildItem .\packaging\output\MaidWhisper-*-Setup.exe |
+              Select-Object -First 1 -ExpandProperty FullName
+          if ([string]::IsNullOrWhiteSpace($installer)) {
+              throw "MaidWhisper installer was not generated."
+          }
+
+          "INSTALLER_PATH=$installer" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Prepare release notes
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME
+          if ($version.StartsWith("v")) {
+              $version = $version.Substring(1)
+          }
+
+          $changelogPath = "CHANGELOG.md"
+          if (-not (Test-Path $changelogPath)) {
+              throw "CHANGELOG.md was not found."
+          }
+
+          $content = Get-Content $changelogPath -Raw
+          $escapedVersion = [regex]::Escape($version)
+          $pattern = "(?ms)^## \[$escapedVersion\].*?(?=^## \[|\z)"
+          $match = [regex]::Match($content, $pattern)
+          if (-not $match.Success) {
+              throw "CHANGELOG.md does not contain a release section for version '$version'."
+          }
+
+          $notes = $match.Value.Trim()
+          $notesPath = Join-Path $env:RUNNER_TEMP "release-notes.md"
+          Set-Content -Path $notesPath -Value $notes -Encoding UTF8
+          "RELEASE_NOTES_PATH=$notesPath" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: MaidWhisper-Windows-Installer
+          path: ${{ env.INSTALLER_PATH }}
+          if-no-files-found: error
+
+      - name: Publish GitHub prerelease
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create $env:GITHUB_REF_NAME $env:INSTALLER_PATH --verify-tag --notes-file $env:RELEASE_NOTES_PATH --prerelease

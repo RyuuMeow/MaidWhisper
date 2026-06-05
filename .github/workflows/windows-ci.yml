@@ -1,0 +1,44 @@
+name: Windows CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.9.0"
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Run Python contract tests
+        working-directory: server
+        run: python -m unittest discover -s tests -v
+
+      - name: Configure Client
+        run: cmake -S client -B client/cmake-build-ci -A x64 -DBUILD_TESTING=ON
+
+      - name: Build Client and core tests
+        run: cmake --build client/cmake-build-ci --config Release --target MaidWhisperClient MaidWhisperCoreTests
+
+      - name: Run C++ core tests
+        run: ctest --test-dir client/cmake-build-ci -C Release --output-on-failure

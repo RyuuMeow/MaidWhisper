@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "value": 0,
+      "id": "conservative",
+      "label": "Conservative",
+      "description": "Applies only subtle tone adjustments and preserves the original wording as much as possible.",
+      "systemPromptId": "reading_text_persona_creativity_conservative",
+      "temperature": 0.15
+    },
+    {
+      "value": 1,
+      "id": "natural",
+      "label": "Natural",
+      "description": "Naturally adjusts wording, sentence endings, and rhythm while preserving the original meaning.",
+      "systemPromptId": "reading_text_persona_creativity_natural",
+      "temperature": 0.25
+    },
+    {
+      "value": 2,
+      "id": "expressive",
+      "label": "Expressive",
+      "description": "Clearly presents the character voice and replaces neutral wording with natural character-specific phrasing.",
+      "systemPromptId": "reading_text_persona_creativity_expressive",
+      "temperature": 0.45
+    },
+    {
+      "value": 3,
+      "id": "free",
+      "label": "Free",
+      "description": "Actively replaces wording, idioms, particles, and sentence endings to match the character while preserving meaning.",
+      "systemPromptId": "reading_text_persona_creativity_free",
+      "temperature": 0.65
+    }
+  ]
+}

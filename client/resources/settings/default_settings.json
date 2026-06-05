@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "general": {
+    "hotkey": "Alt+Shift+M",
+    "backendApiUrl": "http://127.0.0.1:8000",
+    "ttsBackendMode": "http",
+    "autoStartBackendServer": true,
+    "autoStartGptSovits": false,
+    "gptSovitsApiUrl": "http://127.0.0.1:9880",
+    "gptSovitsLaunchScriptPath": "",
+    "lyricsFontSize": 20,
+    "autoShowLyricsOnReading": true,
+    "interfaceLanguage": "en",
+    "lastSelectedCharacterId": "",
+    "backgroundTriggerLanguageStrategy": "language-config-first",
+    "panelTriggerLanguageStrategy": "none"
+  },
+  "system": {
+    "startWithWindows": false,
+    "minimizeToTrayOnClose": true,
+    "alwaysOnTop": true
+  },
+  "reading": {
+    "maxTtsRetryCount": 2,
+    "initialPreloadCount": 1,
+    "midReadPrefetchCount": 3,
+    "autoSkipFailedSegments": true
+  },
+  "inputBehavior": {
+    "autoStartReadingAfterHotkeyCapture": true
+  },
+  "gptSovitsLifecycle": {
+    "releaseWhenIdle": false,
+    "idleTimeoutMinutes": 10
+  },
+  "data": {
+    "clearCacheWhenFloatingPanelCloses": false
+  },
+  "update": {
+    "doNotPromptForUpdates": false,
+    "skippedReleaseVersions": []
+  },
+  "panelState": {
+    "characterId": "",
+    "languageCode": "",
+    "toneId": "",
+    "splitMode": "mixed_pause",
+    "playbackRate": 1.0,
+    "volume": 1.0,
+    "muted": false
+  },
+  "aiOptimize": {
+    "enabled": false,
+    "personaEnabled": false,
+    "personaCreativityLevel": 1,
+    "translationEnabled": false,
+    "chinesePreference": "traditional",
+    "provider": "openai-compatible",
+    "endpointUrl": "",
+    "modelName": "",
+    "systemPromptId": "reading_text_optimize",
+    "timeoutMs": 8000
+  }
+}

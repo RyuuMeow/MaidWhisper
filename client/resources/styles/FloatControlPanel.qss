@@ -1,0 +1,261 @@
+QWidget#FloatControlPanel
+{
+    background: transparent;
+}
+
+QFrame#SurfaceFrame
+{
+    background: #2d2d2a;
+    border: 1px solid #3c3b37;
+    border-radius: 20px;
+    color: #d8d4ca;
+    font-family: "Noto Sans CJK TC", "Source Han Sans TC", "Microsoft JhengHei UI", sans-serif;
+    font-size: 13px;
+}
+
+QLabel#TitleLabel
+{
+    color: #eee7dc;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel#StatusIndicatorLabel
+{
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QLabel#StatusTextLabel
+{
+    color: #a8a39a;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QLabel#StatusIndicatorLabel[statusLevel="ready"],
+QLabel#StatusTextLabel[statusLevel="ready"]
+{
+    color: #8fc79a;
+}
+
+QLabel#StatusIndicatorLabel[statusLevel="warning"],
+QLabel#StatusTextLabel[statusLevel="warning"]
+{
+    color: #d7a45c;
+}
+
+QLabel#StatusIndicatorLabel[statusLevel="error"],
+QLabel#StatusTextLabel[statusLevel="error"]
+{
+    color: #df776f;
+}
+
+QLabel#StatusIndicatorLabel[statusLevel="loading"],
+QLabel#StatusTextLabel[statusLevel="loading"]
+{
+    color: #cf7d4b;
+}
+
+QToolButton
+{
+    background: #252522;
+    border: 1px solid #4a4944;
+    border-radius: 9px;
+    color: #d8d4ca;
+    padding: 6px;
+}
+
+QToolButton:hover
+{
+    background: #32312d;
+    border-color: #6a6258;
+}
+
+QToolButton:pressed
+{
+    background: #3a332c;
+    border-color: #cf7d4b;
+    color: #f5eee6;
+}
+
+QToolButton#CloseButton
+{
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 15px;
+}
+
+QToolButton#CloseButton:hover
+{
+    background: #3a332c;
+    border-color: #cf7d4b;
+}
+
+QToolButton#StatusRetryButton
+{
+    background: #2a2925;
+    border: 1px solid #5b5148;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QToolButton#StatusRetryButton:hover
+{
+    background: #3a332c;
+    border-color: #cf7d4b;
+}
+
+QToolButton#StatusRetryButton[retryAvailable="false"]
+{
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+
+QToolButton#StatusRetryButton[retryAvailable="false"]:hover,
+QToolButton#StatusRetryButton[retryAvailable="false"]:pressed,
+QToolButton#StatusRetryButton[retryAvailable="false"]:disabled
+{
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+
+QFrame#VolumePopup
+{
+    background: #252522;
+    border: 1px solid #4a4944;
+    border-radius: 8px;
+}
+
+QComboBox
+{
+    background: #20201d;
+    border: 1px solid #474640;
+    border-radius: 8px;
+    color: #ded9cf;
+    padding: 5px 30px 5px 12px;
+    selection-background-color: #3b3029;
+    selection-color: #f5eee6;
+}
+
+QComboBox#SplitModeComboBox
+{
+    color: #d6d0c6;
+}
+
+QComboBox:hover
+{
+    background: #292925;
+    border-color: #686258;
+}
+
+QComboBox:on
+{
+    background: #20201d;
+    border-color: #cf7d4b;
+}
+
+QComboBox::drop-down
+{
+    border: 0;
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+}
+
+QComboBox::down-arrow
+{
+    image: url(:/icons/chevron-down.svg);
+    height: 12px;
+    width: 12px;
+}
+
+QComboBox QAbstractItemView
+{
+    background: #2b2b27;
+    border: 1px solid #56534d;
+    border-radius: 10px;
+    color: #d8d4ca;
+    outline: 0;
+    padding: 6px;
+    selection-background-color: #3a332c;
+    selection-color: #f6efe5;
+}
+
+QComboBox QAbstractItemView::item
+{
+    border-radius: 7px;
+    min-height: 28px;
+    padding: 7px 10px;
+}
+
+QComboBox QAbstractItemView::item:hover
+{
+    background: #35342f;
+    color: #f6efe5;
+}
+
+QComboBox QAbstractItemView::item:selected
+{
+    background: #3a332c;
+    color: #f6efe5;
+}
+
+QSlider::groove:horizontal
+{
+    background: #43413b;
+    border-radius: 4px;
+    height: 8px;
+}
+
+QSlider::sub-page:horizontal
+{
+    background: #cf7d4b;
+    border-radius: 4px;
+}
+
+QSlider::handle:horizontal
+{
+    background: #e6ded1;
+    border: 2px solid #cf7d4b;
+    border-radius: 9px;
+    height: 18px;
+    margin: -6px 0;
+    width: 18px;
+}
+
+QSlider::handle:horizontal:hover
+{
+    background: #f4ece1;
+}
+
+QSlider#VolumeSlider::groove:vertical
+{
+    background: #43413b;
+    border-radius: 4px;
+    width: 8px;
+}
+
+QSlider#VolumeSlider::sub-page:vertical
+{
+    background: #43413b;
+    border-radius: 4px;
+}
+
+QSlider#VolumeSlider::add-page:vertical
+{
+    background: #cf7d4b;
+    border-radius: 4px;
+}
+
+QSlider#VolumeSlider::handle:vertical
+{
+    background: #e6ded1;
+    border: 2px solid #cf7d4b;
+    border-radius: 9px;
+    height: 18px;
+    margin: 0 -6px;
+    width: 18px;
+}

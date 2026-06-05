@@ -1,0 +1,14 @@
+{
+  "packageUrl": "https://huggingface.co/lj1995/GPT-SoVITS-windows-package/resolve/main/GPT-SoVITS-v2pro-20250604-nvidia50.7z?download=true",
+  "officialDocumentationUrl": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/README.md",
+  "archiveFileName": "GPT-SoVITS-v2pro-20250604-nvidia50.7z",
+  "packageRootDirectoryName": "GPT-SoVITS-v2pro-20250604-nvidia50",
+  "apiEntryPoint": "api_v2.py",
+  "apiConfigPath": "GPT_SoVITS/configs/tts_infer.yaml",
+  "maidWhisperApiConfigFileName": "MaidWhisper-tts-infer.yaml",
+  "maidWhisperStartupProfile": "v2ProPlus",
+  "maidWhisperStartupDevice": "auto",
+  "maidWhisperStartupIsHalf": "auto",
+  "apiHost": "127.0.0.1",
+  "apiPort": 9880
+}
