@@ -258,10 +258,59 @@ Public Beta 發布後，請從 [GitHub Releases](https://github.com/RyuuMeow/Mai
 
 1. 安裝並啟動 MaidWhisper。
 2. 如果你還沒有 GPT-SoVITS，安裝時勾選安裝 GPT-SoVITS，等待下載與準備完成。
-3. 如果你已經有 GPT-SoVITS，直接在 Settings 指定你的 `.bat` / `.cmd` launcher 與 API URL。
+3. 如果你已經有 GPT-SoVITS，請參考 [使用自備／現有 GPT-SoVITS 教學](#使用自備現有-gpt-sovits-教學重點注意事項) 配置啟動腳本與 API URL。
 4. 開啟 Settings → Characters，新增角色。
 5. 在角色底下新增語言與語氣，選擇 `.pth`、`.ckpt`、參考音檔，並填寫參考文字。
 6. 儲存設定後，回到一般使用流程。
+
+### 使用自備／現有 GPT-SoVITS 教學（重點注意事項）
+
+如果你在安裝 MaidWhisper 時**未勾選下載 GPT-SoVITS**，而是使用自己原本電腦中已有的 GPT-SoVITS，請務必留意以下設定與啟動步驟：
+
+> [!IMPORTANT]
+> **1. 必須啟動 `api_v2.py`，切勿啟動 `webui.py`！**  
+> MaidWhisper 透過 HTTP API 進行語音生成通訊。啟動 `webui.py` 只會開啟瀏覽器 GUI 頁面，**不會**提供 TTS API 服務，導致 MaidWhisper 無法連線。
+>
+> **2. Port（連接埠）必須與 MaidWhisper 設定一致**  
+> `api_v2.py` 預設服務連接埠為 `9880`（即 `http://127.0.0.1:9880`）。若你在啟動腳本中修改了 Port（例如 `-p 9872`），請務必至 MaidWhisper **Settings → General → GPT-SoVITS API URL** 同步修改。
+
+#### 第一步：建立 API 啟動腳本 (`.bat` 或 `.cmd`)
+
+在你的 GPT-SoVITS 資料夾目錄中，建立一個 `.bat` 檔案（例如 `start_api_v2.bat`），內容依你的環境選擇：
+
+**選項 A：官方 Windows 整合包（內建 Python runtime）**
+```cmd
+@echo off
+:: 切換至 GPT-SoVITS 根目錄
+cd /d "%~dp0"
+
+:: 使用整合包內的 python.exe 啟動 api_v2.py 服務（預設 Host: 127.0.0.1, Port: 9880）
+runtime\python.exe api_v2.py -a 127.0.0.1 -p 9880
+pause
+```
+
+**選項 B：Conda 或獨立 Python 虛擬環境**
+```cmd
+@echo off
+:: 切換至你的 GPT-SoVITS 專案目錄
+cd /d "C:\YourPath\GPT-SoVITS"
+
+:: 啟動虛擬環境並執行 api_v2.py
+call conda activate gpt-sovits
+python api_v2.py -a 127.0.0.1 -p 9880
+pause
+```
+
+> [!TIP]
+> 雙擊執行該 `.bat` 檔案，若終端機顯示 `INFO: Uvicorn running on http://127.0.0.1:9880` 或 API 啟動成功訊息，即代表 GPT-SoVITS API 服務運行正常。
+
+#### 第二步：在 MaidWhisper 中完成配置
+
+1. 開啟 MaidWhisper ⚙️ **Settings → General** (一般設定)。
+2. **GPT-SoVITS API URL**：設定為 `http://127.0.0.1:9880`（須與啟動腳本中的 Port 對應）。
+3. **GPT-SoVITS 啟動腳本路徑 (Launch Script Path)**：點擊瀏覽，選取剛才建立的 `start_api_v2.bat`。
+4. **自動啟動 GPT-SoVITS (Auto-start)**：（選配）開啟此功能後，當你發出朗讀請求且 API 未運行時，MaidWhisper 會自動呼叫該腳本啟動服務。
+
 
 ### 開始朗讀
 
@@ -366,7 +415,7 @@ MaidWhisper 的核心流程以本機為主。角色設定、模型路徑、播�
 
 ### 可以使用自己原本的 GPT-SoVITS 嗎？
 
-可以。在 Settings 內指定你的 `.bat` / `.cmd` launcher 與 GPT-SoVITS API URL 即可。這通常適合已經有穩定環境、特定 CUDA / PyTorch 版本，或自行調整過 GPT-SoVITS 的使用者。
+可以。在 Settings 內指定你的 `.bat` / `.cmd` launcher 與 GPT-SoVITS API URL 即可。請特別注意需啟動 `api_v2.py` 服務而非 `webui.py`，且 Port 需與 MaidWhisper 設定對應。詳細啟動腳本配置請參考 [使用自備／現有 GPT-SoVITS 教學](#使用自備現有-gpt-sovits-教學重點注意事項)。
 
 ### CPU 可以使用嗎？一定需要 GPU 嗎？
 

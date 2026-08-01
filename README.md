@@ -123,15 +123,64 @@ Select text -> Global hotkey -> Language detection -> Optional LLM preprocessing
 
 1. Download the latest `MaidWhisper-*-Setup.exe` from [GitHub Releases](https://github.com/RyuuMeow/MaidWhisper/releases).
 2. Run the installer.
-3. If you do not already have GPT-SoVITS, enable the GPT-SoVITS installation option.
-4. Wait for the download and extraction to finish. This usually takes about 5 to 10 minutes depending on network and disk speed.
+3. If you do not already have GPT-SoVITS, enable the GPT-SoVITS installation option during setup.
+4. If you already have GPT-SoVITS installed, follow [Using Your Own GPT-SoVITS Installation](#using-your-own-gpt-sovits-installation) to configure the launcher script and API URL.
 5. Open MaidWhisper and go to Settings -> Characters.
 6. Add a character, then add a language and tone configuration.
 7. Select the `.pth`, `.ckpt`, reference audio, and reference text.
 8. Select text in another app and press the default hotkey: `Alt+Shift+M`.
 9. Choose the character, language, and tone from the floating panel, then press Play.
 
+### Using Your Own GPT-SoVITS Installation
+
+If you did not enable downloading GPT-SoVITS during MaidWhisper installation and prefer using your pre-existing standalone GPT-SoVITS instance, please note the following crucial steps:
+
+> [!IMPORTANT]
+> **1. Launch `api_v2.py`, NOT `webui.py`!**  
+> MaidWhisper communicates with GPT-SoVITS over HTTP API requests. Running `webui.py` opens the browser web interface only and does **not** host the required TTS API endpoints.
+>
+> **2. Port Alignment**  
+> The default port for `api_v2.py` is `9880` (`http://127.0.0.1:9880`). If you change the port in your launch script (e.g., `-p 9872`), you MUST update **Settings → General → GPT-SoVITS API URL** in MaidWhisper accordingly.
+
+#### Step 1: Create an API Launch Script (`.bat` or `.cmd`)
+
+Inside your GPT-SoVITS folder, create a `.bat` file (e.g., `start_api_v2.bat`):
+
+**Option A: Official Standalone Windows Package (with bundled Python runtime)**
+```cmd
+@echo off
+:: Switch to GPT-SoVITS root directory
+cd /d "%~dp0"
+
+:: Start api_v2.py using the bundled python executable (Default Host: 127.0.0.1, Port: 9880)
+runtime\python.exe api_v2.py -a 127.0.0.1 -p 9880
+pause
+```
+
+**Option B: Conda / Virtual Environment**
+```cmd
+@echo off
+:: Switch to your GPT-SoVITS project directory
+cd /d "C:\YourPath\GPT-SoVITS"
+
+:: Activate virtual environment and run api_v2.py
+call conda activate gpt-sovits
+python api_v2.py -a 127.0.0.1 -p 9880
+pause
+```
+
+> [!TIP]
+> Double-click the `.bat` file to test it. If the console displays `INFO: Uvicorn running on http://127.0.0.1:9880` or a similar startup message, your GPT-SoVITS API server is ready.
+
+#### Step 2: Configure MaidWhisper
+
+1. Open MaidWhisper ⚙️ **Settings → General**.
+2. **GPT-SoVITS API URL**: Set to `http://127.0.0.1:9880` (matching your script port).
+3. **GPT-SoVITS Launch Script Path**: Select the `start_api_v2.bat` created above.
+4. **Auto-start GPT-SoVITS**: (Optional) Enable this option so MaidWhisper can launch the API automatically when reading starts.
+
 MaidWhisper starts the GPT-SoVITS API service when needed. It does not launch the training UI or the full GPT-SoVITS WebUI.
+
 
 ## AI Character Style And Translation
 

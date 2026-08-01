@@ -123,17 +123,66 @@ MaidWhisper 是一套 Windows Select-to-Speak 桌面工具，用于通过角色�
 
 1. 从 [GitHub Releases](https://github.com/RyuuMeow/MaidWhisper/releases) 下载最新的 `MaidWhisper-*-Setup.exe`。
 2. 打开安装程序。
-3. 如果还没有 GPT-SoVITS，安装时勾选安装 GPT-SoVITS。
-4. 等待下载和解压完成，通常需要约 5 到 10 分钟，实际时间取决于网络和磁盘速度。
+3. 如果还没有 GPT-SoVITS，安装时勾选安装 GPT-SoVITS，等待下载与解压完成。
+4. 如果你已经有 GPT-SoVITS，请参考 [使用自备/现有 GPT-SoVITS 教程](#使用自备现有-gpt-sovits-教程重点注意事项) 配置启动脚本与 API URL。
 5. 打开 MaidWhisper，进入 Settings -> Characters。
 6. 新增角色，然后新增语言和语气配置。
 7. 选择 `.pth`、`.ckpt`、参考音频，并填写参考文字。
 8. 在其他应用程序中选中文字，按下默认快捷键 `Alt+Shift+M`。
 9. 在浮动面板中选择角色、语言和语气，然后按播放。
 
+### 使用自备/现有 GPT-SoVITS 教程（重点注意事项）
+
+如果你在安装 MaidWhisper 时**未勾选下载 GPT-SoVITS**，而是打算使用自己原本电脑中已有的 GPT-SoVITS，请务必注意以下设置与启动步骤：
+
+> [!IMPORTANT]
+> **1. 必须启动 `api_v2.py`，切勿启动 `webui.py`！**  
+> MaidWhisper 通过 HTTP API 进行语音生成通讯。启动 `webui.py` 只会打开浏览器 GUI 界面，**不会**提供 TTS API 服务，导致 MaidWhisper 无法连线。
+>
+> **2. Port（端口）必须与 MaidWhisper 设置一致**  
+> `api_v2.py` 默认服务端口为 `9880`（即 `http://127.0.0.1:9880`）。如果你在启动脚本中修改了端口（例如 `-p 9872`），请务必到 MaidWhisper **Settings → General → GPT-SoVITS API URL** 中同步修改。
+
+#### 第一步：创建 API 启动脚本 (`.bat` 或 `.cmd`)
+
+在你的 GPT-SoVITS 文件夹目录中，创建一个 `.bat` 文件（例如 `start_api_v2.bat`），内容根据你的环境选择：
+
+**选项 A：官方 Windows 整合包（内置 Python runtime）**
+```cmd
+@echo off
+:: 切换至 GPT-SoVITS 根目录
+cd /d "%~dp0"
+
+:: 使用整合包内的 python.exe 启动 api_v2.py 服务（默认 Host: 127.0.0.1, Port: 9880）
+runtime\python.exe api_v2.py -a 127.0.0.1 -p 9880
+pause
+```
+
+**选项 B：Conda 或独立 Python 虚拟环境**
+```cmd
+@echo off
+:: 切换至你的 GPT-SoVITS 项目目录
+cd /d "C:\YourPath\GPT-SoVITS"
+
+:: 激活虚拟环境并运行 api_v2.py
+call conda activate gpt-sovits
+python api_v2.py -a 127.0.0.1 -p 9880
+pause
+```
+
+> [!TIP]
+> 双击运行该 `.bat` 文件，如果终端显示 `INFO: Uvicorn running on http://127.0.0.1:9880` 或 API 启动成功信息，即表示 GPT-SoVITS API 服务运行正常。
+
+#### 第二步：在 MaidWhisper 中完成配置
+
+1. 打开 MaidWhisper ⚙️ **Settings → General**（普通设置）。
+2. **GPT-SoVITS API URL**：设置为 `http://127.0.0.1:9880`（须与启动脚本中的 Port 对应）。
+3. **GPT-SoVITS 启动脚本路径 (Launch Script Path)**：点击浏览，选择刚才创建的 `start_api_v2.bat`。
+4. **自动启动 GPT-SoVITS (Auto-start)**：（可选）开启此功能后，当你发起朗读请求且 API 未运行时，MaidWhisper 会自动调用该脚本启动服务。
+
 MaidWhisper 会在需要时启动 GPT-SoVITS API 服务，不会启动训练页面或完整 GPT-SoVITS WebUI。
 
 如果电脑没有 NVIDIA GPU，仍可尝试安装与启动，但请预期 CPU 生成会慢很多。第一次测试建议先用短句确认模型与环境正常，再朗读长文。
+
 
 ## AI 角色口吻与翻译
 
@@ -174,7 +223,7 @@ MaidWhisper 的核心流程以本机为主。角色设置、模型路径、播�
 
 ### 可以使用自己原本的 GPT-SoVITS 吗？
 
-可以。在 Settings 中指定你的 `.bat` / `.cmd` launcher 和 GPT-SoVITS API URL 即可。
+可以。在 Settings 中指定你的 `.bat` / `.cmd` launcher 和 GPT-SoVITS API URL 即可。请特别注意需启动 `api_v2.py` 服务而非 `webui.py`，且 Port 需与 MaidWhisper 设置对应。详细启动脚本配置请参考 [使用自备/现有 GPT-SoVITS 教程](#使用自备现有-gpt-sovits-教程重点注意事项)。
 
 ### 一定需要 GPU 吗？
 
